@@ -1,0 +1,33 @@
+name: Publish Shirt Design Notes
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 09:17 Karachi time on each release date
+    - cron: '17 4 4,9,14,19,24,29 1 *'
+    - cron: '17 4 3,8,13 2 *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Build released articles
+        run: python3 build.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
