@@ -10,23 +10,59 @@ SITE = 'https://abidksk3-prog.github.io/custom-shirt-designs/'
 OUT = Path('_site')
 START = date(2026, 12, 30)
 STYLE = """
-*{box-sizing:border-box}body{margin:0;background:#fbfaf6;color:#163539;font:18px/1.65 system-ui,sans-serif}
-header,footer,main{width:min(1100px,90%);margin:auto}
-header,footer{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:1em;flex-wrap:wrap}
-header{border-bottom:2px solid}footer{border-top:1px solid #bdd0cb;margin-top:72px;font-size:14px}
-a{color:#126456;text-underline-offset:.2em}header a,.card{color:inherit;text-decoration:none}
-header a{font:bold 26px Georgia}small,time,.tag{font:700 13px/1.6 system-ui;letter-spacing:.09em;color:#865035;text-transform:uppercase}
-h1,h2{letter-spacing:-.035em;font-family:Georgia,serif;line-height:1.1;margin:.45em 0}
-h1{font-size:clamp(38px,5vw,64px)}h2{font-size:clamp(28px,3vw,38px)}
-.intro{margin:48px 0 36px;max-width:840px}.intro p{max-width:640px}
-img{display:block;width:100%;height:auto;border-radius:10px}
-.card{display:grid;grid-template-columns:1.12fr 1fr;gap:4%;padding:34px 0;align-items:center;border-top:1px solid #bdd0cb}
-.card p{font-size:16px;margin:12px 0}.card:hover h2,.card:focus h2{color:#126456;text-decoration:underline}
-.more{color:#126456;font-weight:700;font-size:16px}
-article{max-width:780px;margin:45px auto;font-family:Georgia,serif;font-size:21px}article h1{font-size:clamp(36px,5vw,54px)}
-article img{margin:30px 0}article h2{margin-top:1.3em}article p{overflow-wrap:anywhere}
-@media(max-width:720px){.card{display:block}.card img{margin-bottom:18px}header{gap:4px}article{font-size:19px}}
+:root{--ink:#103e37;--paper:#fffaf0;--accent:#b83b1c;--edge:#d5d8c9;--mint:#e4eddb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.62 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #c05329;outline-offset:5px}
+.wrap,main{width:min(1150px,90%);margin:auto}
+header{border-bottom:1px solid var(--edge)}
+header .wrap,footer .wrap,nav,.brand,.by{display:flex;align-items:center;gap:1.5rem}
+header .wrap,footer .wrap{justify-content:space-between;min-height:88px}
+.brand{font:bold 26px/1 Georgia;letter-spacing:-1.2px;gap:10px;text-decoration:none}
+.brand svg{width:42px;height:42px}
+nav{font-size:15px;font-weight:650}nav a{text-decoration:none;padding:7px 0;border-bottom:2px solid transparent}nav a[aria-current]{border-color:var(--accent)}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.046em;line-height:1.04;margin:0}h1{font-size:clamp(44px,6.4vw,84px)}h2{font-size:clamp(32px,4vw,49px)}h3{font-size:clamp(26px,2.7vw,36px);line-height:1.12}
+em{color:var(--accent);font-weight:400}
+p{margin:18px 0 24px}small,time,.tag{font:700 12px/1.45 system-ui;letter-spacing:.12em;text-transform:uppercase}
+.tag{color:var(--accent);display:flex;align-items:center;gap:11px;margin-bottom:19px}.tag:before{content:'';width:32px;height:2px;background:currentColor}
+.hero,.split,.card{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.hero{padding:clamp(38px,5.2vw,72px) 0}.hero p{max-width:430px;font-size:clamp(17px,1.48vw,20px)}
+.poster{display:block;width:100%;border-radius:18px}
+.btn{display:inline-flex;align-items:center;gap:18px;border-radius:30px;background:var(--ink);color:white;padding:13px 23px;text-decoration:none;font-weight:650;font-size:15px}.btn:hover{background:var(--accent);color:white}
+#guides{padding-top:35px;border-top:1px solid var(--ink);scroll-margin-top:15px}
+.card{background:#fffdf8;border:1px solid var(--edge);border-radius:18px;padding:24px;margin:24px 0;text-decoration:none;transition:border-color .2s}
+.card:hover{border-color:var(--accent);color:var(--ink)}.card:hover h3{color:var(--accent)}
+.card h3{margin:10px 0}.card p{font-size:16px;margin:12px 0}.more{font-weight:700;color:var(--accent);font-size:15px}
+img{display:block;width:100%;height:auto;border-radius:12px}article{max-width:790px;margin:46px auto;font:21px/1.72 Georgia,serif}
+article h1{font-size:clamp(38px,5vw,62px);margin:16px 0 22px}article h2{font-size:clamp(29px,3.5vw,40px);margin-top:38px}
+article img{margin:26px auto}article p a{color:var(--accent)}.by{font:600 14px/1.5 system-ui;gap:14px;flex-wrap:wrap}.back{font:600 15px system-ui}
+.split{margin:68px 0;gap:6%;grid-template-columns:1.1fr 1fr}.panel{padding:clamp(24px,4vw,52px);border-radius:20px;background:var(--mint);overflow-wrap:anywhere}.panel h2{font-size:35px}.email{font-weight:700;font-size:clamp(16px,1.8vw,23px)}
+footer{background:var(--ink);color:var(--paper);margin-top:70px;padding:30px 0}footer a:hover{color:#ffbe88}footer p{font-size:14px;margin:10px 0 0;color:#d1e5dc}
+@media(max-width:760px){header .wrap,footer .wrap{flex-direction:column;gap:14px;align-items:flex-start;padding:18px 0}nav{gap:22px;font-size:14px}
+.hero,.card,.split{grid-template-columns:1fr;gap:26px}.hero{padding:36px 0}.hero h1{font-size:clamp(48px,11vw,72px)}
+.card{padding:15px;gap:16px}.card div{padding:0 5px 8px}.split{margin:38px 0}.brand{font-size:24px}
+article{font-size:19px;margin:32px 0}.poster{max-width:520px;margin:auto}footer{margin-top:42px}}
 """
+LOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><rect rx="13" width="48" height="48" fill="#e86b42"/><path fill="#fff7df" d="M17 9Q24 17 31 9L39 13 44 22 36 26 34 23V39H14V23L12 26 4 22 9 13Z"/><path fill="#103e37" d="M24 17Q25 24 32 25 25 26 24 33 23 26 16 25 23 24 24 17"/></svg>'
+ART="""<svg class="poster" viewBox="0 0 550 472" role="img" aria-label="Cream T-shirt with a sunset and mountains print on a terracotta cutting mat, beside three ink swatches" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#fcd5a9" stroke-width="1.2" opacity=".48"/></pattern>
+<path id="tee" d="M216 57Q273 96 332 57L406 89 486 184 410 241 390 216 396 416 Q285 434 156 416 L161 216 141 241 64 184 144 89Z"/>
+<clipPath id="sun"><circle cx="276" cy="212" r="64"/></clipPath></defs>
+<rect width="550" height="472" fill="#e9754a"/><rect width="550" height="472" fill="url(#grid)"/>
+<g transform="rotate(-9 270 232)">
+<use href="#tee" fill="#8a3828" opacity=".42" transform="translate(10 14)"/>
+<use href="#tee" fill="#fff5d9" stroke="#193e35" stroke-width="3" stroke-linejoin="round"/>
+<path d="M216 57Q274 125 332 57Q276 77 216 57" fill="#ddc699" stroke="#193e35" stroke-width="2"/>
+<path d="M205 62Q272 148 343 62 M144 89 Q180 160 161 216 M406 89Q371 158 390 216 M73 174L148 231 M478 174L403 231 M156 402Q276 416 396 402" fill="none" stroke="#b29970" stroke-width="2"/>
+<path d="M160 216L191 178 157 357Z M390 216L367 175 395 370Z M157 402L262 385 190 404" fill="#e9dab6"/>
+<g clip-path="url(#sun)"><rect x="205" y="145" width="140" height="140" fill="#f5bb50"/>
+<circle cx="297" cy="187" r="19" fill="#fff8dc"/><path d="M205 212L247 179 308 231 340 200V270H205" fill="#d75432"/>
+<path d="M200 224L240 203 255 217 298 189 355 240V280H200" fill="#13544a"/>
+<path d="M215 240Q251 226 280 241T340 232M220 253Q241 242 275 253T332 246" stroke="#fff5d9" fill="none" stroke-width="5"/></g>
+<g fill="#133e37" text-anchor="middle"><text x="276" y="310" font-family="Georgia,serif" font-weight="bold" font-size="27">PINE RIDGE</text><text x="276" y="330" font-size="10" font-family="sans-serif" letter-spacing="3">TRAIL CLUB</text></g>
+<path d="M197 142V128H355V142M276 120V136" fill="none" stroke="#ab4826" stroke-width="2" stroke-dasharray="5 3"/></g>
+<g transform="translate(411 353) rotate(12)"><rect x="4" y="6" width="117" height="72" rx="4" fill="#90422d"/><rect width="117" height="72" rx="4" fill="#fffaf0"/><path fill="#f5bb50" d="M8 8h32v42H8z"/><path fill="#d75432" d="M42 8h32v42H42z"/><path fill="#13544a" d="M76 8h32v42H76z"/><text x="9" y="64" fill="#103e37" font-family="monospace" font-size="10">INK TEST / 03</text></g>
+<path d="M56 315Q59 346 87 348 59 351 56 381 52 350 24 348 52 346 56 315M465 30Q468 60 497 62 468 65 465 94 462 65 433 62 462 59 465 30" fill="#fff3cf"/></svg>"""
 summaries = [
 "Use a paper mockup and a hallway test to check which details people notice across the room and which they can read up close.",
 "Follow the route visitors take through an event to decide where volunteers need a visible label.",
@@ -40,44 +76,66 @@ summaries = [
 "Keep a record of garment colors, artwork versions and measurements to make the next order easier."
 ]
 
-def render(path, title, desc, content, photo=''):
+def render(path,title,desc,content,photo=''):
     canonical=SITE+path
     meta=f'<meta property="og:image" content="{SITE}{photo}">' if photo else ''
+    links=[('', 'Home'),('about/','About Us'),('contact/','Contact Us')]
+    def nav(current):
+        return ''.join('<a href="'+SITE+url+'"'+(' aria-current="page"' if url==current else '')+'>'+label+'</a>' for url,label in links)
+    brand=f'<a class="brand" href="{SITE}">{LOGO}Shirt Design Notes</a>'
     return f'''<!doctype html><html lang="en-US"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | Shirt Design Notes</title>
-<meta name="description" content="{escape(desc)}">
+<meta name="description" content="{escape(desc)}"><meta name="theme-color" content="#103e37">
 <link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow">
 <meta property="og:title" content="{escape(title)}"><meta property="og:url" content="{canonical}">
 {meta}<style>{STYLE}</style></head><body>
-<header><a href="{SITE}">Shirt Design Notes</a><small>By Your Custom Tees</small></header>
-<main>{content}</main><footer><a href="{SITE}">All guides</a><span>Published by Your Custom Tees</span></footer></body></html>'''
+<header><div class="wrap">{brand}<nav aria-label="Main">{nav(path)}</nav></div></header>
+<main>{content}</main><footer><div class="wrap"><div>{brand}<p>Illustrated guides by Your Custom Tees</p></div><nav aria-label="Footer">{nav(None)}</nav></div></footer></body></html>'''
 
 def build(today):
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir()
     cards=[]
     urls=[SITE]
+    def page(path,title,desc,content,photo=''):
+        urls.append(SITE+path)
+        dest=OUT/path
+        dest.mkdir()
+        (dest/'index.html').write_text(render(path,title,desc,content,photo))
     for i,(title,slug,alt,body,svg) in enumerate(posts):
         release=START+timedelta(days=5*i)
-        if release>today:
-            continue
+        if release>today: continue
         path=slug+'/'
         photo=slug+'.svg'
         (OUT/photo).write_text(svg)
         img=f'<img src="{SITE}{photo}" alt="{escape(alt)}" width="1200" height="660">'
         stamp=f'<time datetime="{release}">{release:%B %d, %Y}</time>'
         desc=summaries[i]
-        urls.append(SITE+path)
-        article=f'<article>{stamp}<h1>{escape(title)}</h1>{img}{body}</article>'
-        (OUT/slug).mkdir()
-        (OUT/slug/'index.html').write_text(render(path,title,desc,article,photo))
-        cards.append(f'<a class="card" href="{SITE}{path}">{img}<div>{stamp}<h2>{escape(title)}</h2><p>{desc}</p><span class="more">Read the guide →</span></div></a>')
-    intro='<section class="intro"><span class="tag">Illustrated guides</span><h1>Designing a better T-shirt</h1><p>Try these print placement, lettering and color tests at home before you approve your next shirt design.</p></section>'
-    (OUT/'index.html').write_text(render('',"Custom T-Shirt Design Guides","Illustrated T-shirt design guides covering layout, lettering, ink colors and print placement for groups, events and families.",intro+''.join(cards)))
+        body=body.replace('<p>By Your Custom Tees.</p>','')
+        article=f'<article><a class="back" href="{SITE}#guides">← All guides</a><h1>{escape(title)}</h1><div class="by">By Your Custom Tees {stamp}</div>{img}{body}<a class="back" href="{SITE}#guides">Browse the guides →</a></article>'
+        page(path,title,desc,article,photo)
+        cards.append(f'<a class="card" href="{SITE}{path}">{img}<div>{stamp}<h3>{escape(title)}</h3><p>{desc}</p><span class="more">Read the guide →</span></div></a>')
+    intro=f'''<section class="hero"><div><span class="tag">Illustrated T-shirt guides</span><h1>Design a shirt<br>worth <em>wearing.</em></h1><p>See how lettering, color and placement work together on a real shirt. Try each idea with a paper mockup before you print.</p><a class="btn" href="#guides">Explore the guides <span aria-hidden="true">↓</span></a></div>{ART}</section>'''
+    guides='<section id="guides"><h2>Design guides</h2>'+''.join(cards)+'</section>'
+    (OUT/'index.html').write_text(render('',"Custom T-Shirt Design Guides","Illustrated T-shirt design guides covering layout, lettering, ink colors and print placement for groups, events and families.",intro+guides))
+    about=f'''<section class="split"><div><span class="tag">About Us</span><h1>Shirt Design <em>Notes</em></h1>
+    <p>Your Custom Tees publishes these illustrated guides for people designing shirts for a club, a family gathering or a community event.</p>
+    <p>We start with questions you can answer at home. Can someone read the name from across the room? Will the design fit the smallest shirt? Each guide pairs a visual example with a way to test your idea before you approve a print.</p>
+    <a class="btn" href="{SITE}#guides">Browse the guides →</a></div>
+    <aside class="panel"><h2>Try the hallway test</h2><p>Tape a paper copy of your design to a shirt on a hanger. Stand at the other end of the hallway and read the first word you see.</p><p>If the date catches your eye before the team name, change the size of one line and try again.</p>
+    <a href="{SITE}contact/">Suggest a guide →</a></aside></section>'''
+    page('about/','About Us','Meet Shirt Design Notes, a collection of illustrated T-shirt design guides published by Your Custom Tees.',about)
+    contact='''<section class="split"><div><span class="tag">Contact Us</span><h1>Have a design <em>question?</em></h1>
+    <p>Email Your Custom Tees for help with a shirt design or order. You can also suggest a topic or send a correction for one of our guides.</p>
+    <p class="email">support@yourcustomtees.com</p>
+    <a class="btn" href="mailto:support@yourcustomtees.com?subject=Shirt%20Design%20Notes">Email support ↗</a></div>
+    <aside class="panel"><h2>What to include</h2><p><strong>For a design question</strong><br>Tell us the shirt color, print location and approximate width of your artwork.</p>
+    <p><strong>For an order</strong><br>Include your order number and a short description of the issue.</p>
+    <p><strong>For a guide correction</strong><br>Share the guide title and the passage you want us to review.</p></aside></section>'''
+    page('contact/','Contact Us','Contact Your Custom Tees about artwork, shirt orders, guide suggestions or corrections.',contact)
     (OUT/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in urls)+'</urlset>')
-    print(today, len(cards),'guides released')
+    print(today,len(cards),'guides released')
 
 # Each entry contains its title, slug, image description, article HTML and diagram.
 posts = [
